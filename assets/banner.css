@@ -1,0 +1,346 @@
+:root{
+  --mcc-bg:#0b1220;
+  --mcc-panel:#0f172a;
+  --mcc-text:#ffffff;
+  --mcc-muted:#cbd5e1;
+  --mcc-border:rgba(148,163,184,.25);
+  --mcc-primary:#38bdf8;
+  --mcc-primary-2:#0ea5e9;
+  --mcc-shadow:0 18px 55px rgba(0,0,0,.35);
+  --mcc-radius:14px;
+  --mcc-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+.mcc-root{
+  font-family:var(--mcc-font);
+  position:fixed;
+  left:0;
+  right:0;
+  z-index:999999;
+  color:var(--mcc-text);
+  pointer-events: auto !important;
+}
+
+.mcc-root[data-pos="bottom"]{ bottom:0; }
+.mcc-root[data-pos="top"]{ top:0; }
+
+.mcc-banner{
+  margin:14px;
+  background:linear-gradient(180deg,rgba(15,23,42,.98),rgba(11,18,32,.98));
+  border:1px solid var(--mcc-border);
+  border-radius:var(--mcc-radius);
+  box-shadow:var(--mcc-shadow);
+  pointer-events: auto !important;
+}
+
+.mcc-banner__content{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:flex-start;
+  justify-content:flex-start;
+  padding:14px;
+}
+
+.mcc-banner__text{
+  width:100%;
+}
+
+.mcc-title{
+  font-weight:700;
+  font-size:16px;
+  margin-bottom:6px;
+}
+
+.mcc-message{
+  font-size:14px;
+  line-height:1.35;
+  color:var(--mcc-muted);
+}
+
+/* Defensive: avoid collisions with theme/plugin global selectors */
+.mcc-root .mcc-title{ display:block !important; }
+.mcc-root .mcc-message{ display:block !important; }
+.mcc-root .mcc-btn{ display:inline-flex; align-items:center; justify-content:center; }
+
+.mcc-link{
+  color:var(--mcc-primary);
+  text-decoration:none;
+}
+
+.mcc-link:hover{ text-decoration:underline; }
+
+.mcc-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:flex-start;
+  align-items:center;
+  width:100%;
+}
+
+/* Extra specificity to survive aggressive theme CSS */
+.mcc-root .mcc-actions{
+  display:flex !important;
+}
+
+.mcc-btn{
+  border:1px solid var(--mcc-border);
+  background:transparent;
+  color:var(--mcc-text);
+  padding:10px 12px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:13px;
+  line-height:1;
+}
+
+.mcc-btn:focus{ outline:2px solid rgba(56,189,248,.55); outline-offset:2px; }
+
+.mcc-btn--primary{
+  background:linear-gradient(180deg,var(--mcc-primary),var(--mcc-primary-2));
+  border-color:rgba(56,189,248,.75);
+  color:#00121a;
+}
+
+.mcc-btn--ghost:hover{
+  border-color:rgba(56,189,248,.55);
+}
+
+.mcc-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(2,6,23,.65);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+/* Respect the HTML [hidden] attribute (author CSS can otherwise override UA styles).
+   This prevents the preferences modal from showing until the user clicks "Configurar". */
+.mcc-root [hidden],
+.mcc-modal[hidden]{
+  display:none !important;
+}
+
+.mcc-modal__panel{
+  width:min(860px,100%);
+  max-height:85vh;
+  overflow:auto;
+  background:linear-gradient(180deg,rgba(15,23,42,.98),rgba(11,18,32,.98));
+  border:1px solid var(--mcc-border);
+  border-radius:18px;
+  box-shadow:var(--mcc-shadow);
+}
+
+.mcc-modal__header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 14px;
+  border-bottom:1px solid var(--mcc-border);
+}
+
+.mcc-modal__title{
+  font-size:16px;
+  font-weight:800;
+}
+
+.mcc-iconbtn{
+  width:36px;
+  height:36px;
+  border-radius:12px;
+  border:1px solid var(--mcc-border);
+  background:transparent;
+  color:var(--mcc-text);
+  cursor:pointer;
+  font-size:18px;
+  line-height:1;
+}
+
+.mcc-modal__body{
+  padding:14px;
+}
+
+.mcc-modal__footer{
+  padding:14px;
+  border-top:1px solid var(--mcc-border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.mcc-footer-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+.mcc-muted{
+  color:var(--mcc-muted);
+  font-size:13px;
+  line-height:1.4;
+  margin:0 0 10px 0;
+}
+
+.mcc-cats{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+
+@media(max-width:680px){
+  .mcc-banner__content{ flex-direction:column; align-items:flex-start; }
+  .mcc-actions{ justify-content:flex-start; }
+  .mcc-cats{ grid-template-columns:1fr; }
+}
+
+.mcc-cat{
+  border:1px solid var(--mcc-border);
+  border-radius:14px;
+  padding:12px;
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  background:rgba(2,6,23,.18);
+}
+
+.mcc-cat__title{
+  font-weight:800;
+  font-size:14px;
+  margin:0 0 4px 0;
+}
+
+.mcc-cat__desc{
+  margin:0;
+  font-size:12.5px;
+  color:var(--mcc-muted);
+  line-height:1.35;
+}
+
+.mcc-switch{
+  margin-left:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:6px;
+}
+
+.mcc-switch input{
+  width:46px;
+  height:26px;
+}
+
+.mcc-section-title{
+  font-weight:800;
+  margin:10px 0 6px 0;
+}
+
+.mcc-cookies{
+  border:1px solid var(--mcc-border);
+  border-radius:14px;
+  padding:10px;
+  background:rgba(2,6,23,.18);
+}
+
+.mcc-cookie-item{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  justify-content:space-between;
+  padding:8px 6px;
+  border-bottom:1px solid rgba(148,163,184,.18);
+}
+
+.mcc-cookie-item:last-child{ border-bottom:none; }
+
+.mcc-cookie-name{
+  font-weight:800;
+  font-size:12.5px;
+}
+
+.mcc-cookie-meta{
+  font-size:12px;
+  color:var(--mcc-muted);
+  line-height:1.35;
+}
+
+.mcc-badge{
+  border:1px solid rgba(148,163,184,.25);
+  border-radius:999px;
+  padding:4px 8px;
+  font-size:11px;
+  color:var(--mcc-muted);
+  white-space:nowrap;
+}
+
+.mcc-manage{
+  position:fixed;
+  left:14px;
+  bottom:14px;
+  z-index:999999;
+  border:1px solid rgba(56,189,248,.35);
+  background:rgba(2,6,23,.8);
+  color:var(--mcc-text);
+  border-radius:999px;
+  padding:10px 12px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+
+.mcc-inline-manage{
+  border:1px solid rgba(56,189,248,.35);
+  background:rgba(2,6,23,.4);
+  color:var(--mcc-text);
+  border-radius:999px;
+  padding:6px 10px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* --- v1.0.2 fixes: better close, stronger specificity against theme CSS --- */
+.mcc-root button,
+.mcc-root a{
+  font-family: var(--mcc-font) !important;
+}
+
+.mcc-modal{ z-index: 1000000; }
+
+.mcc-iconbtn{
+  color: var(--mcc-text) !important;
+  background: rgba(255,255,255,.06) !important;
+  font-weight: 900 !important;
+}
+
+.mcc-iconbtn:hover{
+  border-color: rgba(56,189,248,.55) !important;
+}
+
+.mcc-btn--primary{
+  color: #00121a !important;
+}
+
+/* No close button on the first banner (only inside the configuration modal).
+   Keep the banner layout clean and avoid squeezing the action buttons. */
+
+.mcc-mini-btn{
+  border:1px solid rgba(56,189,248,.55);
+  background: rgba(2,6,23,.35);
+  color: var(--mcc-text);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.mcc-mini-btn:hover{ border-color: rgba(56,189,248,.85); }
+

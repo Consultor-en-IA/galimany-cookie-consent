@@ -1,0 +1,49 @@
+.mcc-admin .mcc-note{
+  max-width:980px;
+  color:#334155;
+}
+.mcc-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:12px;
+}
+.mcc-card{
+  background:#fff;
+  border:1px solid #e2e8f0;
+  border-radius:12px;
+  padding:14px;
+}
+.mcc-card--full{
+  margin-top:16px;
+}
+.mcc-card--full{
+  grid-column:1 / -1;
+}
+.mcc-row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.mcc-muted{
+  color:#475569;
+}
+.mcc-pill{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:999px;
+  background:#f1f5f9;
+  border:1px solid #e2e8f0;
+}
+.mcc-table input.regular-text{
+  width:100%;
+}
+.mcc-ol{
+  max-width:980px;
+}
+@media(max-width:980px){
+  .mcc-grid{
+    grid-template-columns:1fr;
+  }
+}
